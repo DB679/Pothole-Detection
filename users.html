@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pothole Detection Dashboard</title>
+    <link rel="stylesheet" href="users.css">
+    <script>
+        // Check if user is logged in
+        window.addEventListener('load', function() {
+            const role = localStorage.getItem('role');
+            if (!role) {
+                window.location.href = '/login.html';
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <h1 class="header-title">Pothole Detection Dashboard</h1>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Left Panel - Live Camera Feed -->
+            <div class="left-panel">
+                <div class="card">
+                    <h2 class="card-title">Live Camera Feed</h2>
+                    
+                    <!-- Video Feed Area -->
+                    <div class="video-feed">
+                        <p class="video-placeholder">Video feed will appear here</p>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="controls">
+                        <!-- Buttons -->
+                        <div class="button-group">
+                            <button id="startBtn" class="btn btn-primary">
+                                ⏺ Start Detection
+                            </button>
+                            <button id="stopBtn" class="btn btn-secondary" disabled>
+                                ⏹ Stop Detection
+                            </button>
+                            <button id="uploadBtn" class="btn btn-upload">
+                                📁 Upload Video
+                            </button>
+                        </div>
+
+                        <!-- Confidence Threshold Slider -->
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <label class="slider-label">
+                                    Confidence Threshold: <span id="thresholdValue">0.6</span>
+                                </label>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="confidenceSlider" 
+                                class="slider" 
+                                min="0" 
+                                max="10" 
+                                value="6" 
+                                step="1"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Detection Summary -->
+            <div class="right-panel">
+                <div class="card card-full-height">
+                    <!-- Detection Summary -->
+                    <div class="summary-section">
+                        <h2 class="card-title">
+                            📊 Detection Summary
+                        </h2>
+                        <div class="summary-list">
+                            <div class="summary-item">
+                                <span class="icon">⏱</span>
+                                <span>Last Detection: <span id="lastDetection">-</span></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="icon icon-orange">🟧</span>
+                                <span>Total Potholes: <span id="totalPotholes">0</span></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="icon icon-blue">🔵</span>
+                                <span>Avg Confidence: <span id="avgConfidence">-</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detection Trend -->
+                    <div class="trend-section">
+                        <h2 class="card-title">
+                            📈 Detection Trend
+                        </h2>
+                        <div class="trend-list" id="trendList">
+                            <!-- Detection trends will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="videoInput" accept="video/*" style="display: none;">
+    
+    <!-- Location Permission Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Location Access Required</h3>
+            </div>
+            <div class="modal-body">
+                <p>This application needs access to your location to accurately track and report pothole positions. Your location will only be used when detection is active.</p>
+                <div id="locationStatus" class="location-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="users.js"></script>
+</body>
+</html>
